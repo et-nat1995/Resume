@@ -1,0 +1,9 @@
+.list {
+  display: grid;
+  grid-template-columns: 1.25fr 1.15fr 0.9fr;
+  gap: clamp(12px, 2vw, 28px);
+  max-width: 35em;
+  margin: 0 0 0.9em;
+  padding: 0;
+  list-style: none;
+}
