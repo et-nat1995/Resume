@@ -1,3 +1,4 @@
+import { cityLights, drawCity } from "./city/city";
 import { drawGround, drawHorizon, drawUndergrowth, groundAt } from "./land";
 import { BURIED_SURFACE, type Layout, type View } from "./layout";
 import { blendPalette } from "./palette";
@@ -55,6 +56,7 @@ export function drawScene(painter: Painter, layout: Layout, state: SceneState) {
     drawCraters(painter, sun);
     drawStars(painter, sun, night, layout);
   }
+  drawCity(painter, view, cityLights(step, blend), sun.x);
   drawHorizon(painter, view);
   drawGround(painter, view);
   if (view.dig > 0) drawSkillRoots(painter, view, state);
