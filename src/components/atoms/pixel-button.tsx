@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import styles from "./pixel-button.module.css";
 
-type Tone = "ink" | "cream";
+export type Tone = "ink" | "cream";
 type LinkProps = { href: string; tone?: Tone } & ComponentProps<"a">;
 type ButtonProps = { href?: undefined; tone?: Tone } & ComponentProps<"button">;
 

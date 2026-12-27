@@ -25,5 +25,6 @@ export type Chapter = {
   role?: Role;
   /** Grows as roots, in the order they were learned. */
   skills?: string[];
-  showEmail?: boolean;
+  /** Shows the email button and the profile links. */
+  showContact?: boolean;
 };
