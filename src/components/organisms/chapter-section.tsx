@@ -1,5 +1,5 @@
 import { Heading } from "@/components/atoms/heading";
-import { PixelButton } from "@/components/atoms/pixel-button";
+import { ContactLinks } from "@/components/molecules/contact-links";
 import { RolePanel } from "@/components/molecules/role-panel";
 import { SkillRoots } from "@/components/molecules/skill-roots";
 import { StatList } from "@/components/molecules/stat-list";
@@ -10,7 +10,7 @@ import styles from "./chapter-section.module.css";
 type ChapterSectionProps = { chapter: Chapter; isOpening: boolean };
 
 export function ChapterSection({ chapter, isOpening }: ChapterSectionProps) {
-  const { id, timeOfDay, title, context, body, stats, role, skills, showEmail } = chapter;
+  const { id, timeOfDay, title, context, body, stats, role, skills, showContact } = chapter;
   return (
     <section id={id} className={styles.chapter} data-chapter data-time={timeOfDay}>
       <div className={styles.stage}>
@@ -22,11 +22,7 @@ export function ChapterSection({ chapter, isOpening }: ChapterSectionProps) {
           {body && <p>{body}</p>}
           {stats && <StatList stats={stats} />}
           {role && <RolePanel role={role} />}
-          {showEmail && (
-            <PixelButton href={`mailto:${profile.email}`} tone={timeOfDay === "night" ? "cream" : "ink"}>
-              {profile.email}
-            </PixelButton>
-          )}
+          {showContact && <ContactLinks tone={timeOfDay === "night" ? "cream" : "ink"} />}
         </div>
         {skills && <SkillRoots skills={skills} />}
       </div>

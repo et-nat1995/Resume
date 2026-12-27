@@ -15,7 +15,7 @@ npm run dev
 
 All copy lives in `src/content`:
 
-- `profile.ts`: name, job title, email and site address
+- `profile.ts`: name, job title, email, profile links and site address
 - `chapters.ts`: the chapters, in the order visitors meet them, and the skills
 - `roles.ts`: the details behind each "See what I delivered" button
 
@@ -27,7 +27,7 @@ src/
   content/      every word on the site, with its types
   components/
     atoms/      Heading, PixelButton, Stat
-    molecules/  StatList, SkillRoots, RolePanel
+    molecules/  ContactLinks, StatList, SkillRoots, RolePanel
     organisms/  SiteHeader, ChapterSection, GardenStage
     templates/  GardenStory, which puts the page together
   garden/       the pixel art engine, with no React in it

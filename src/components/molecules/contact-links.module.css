@@ -1,0 +1,25 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+
+/* Wraps as one, so a narrow phone never splits the pair. */
+.profiles {
+  display: flex;
+  gap: 20px;
+}
+
+.profiles a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+
+.profiles a:hover {
+  text-decoration-thickness: 3px;
+}

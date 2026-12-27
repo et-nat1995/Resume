@@ -12,7 +12,7 @@ export const personJsonLd = {
     description: profile.description,
     url: profile.siteUrl,
     email: `mailto:${profile.email}`,
-    sameAs: [profile.github],
+    sameAs: [profile.github, profile.linkedin],
     worksFor: { "@type": "Organization", name: profile.employer },
     address: {
       "@type": "PostalAddress",

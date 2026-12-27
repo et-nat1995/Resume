@@ -7,7 +7,7 @@ export const chapters: Chapter[] = [
     timeOfDay: "dawn",
     title: "Tamir Natanov",
     body: "I lead the front end of American Express Membership Rewards, used by more than 2 million people every month.",
-    showEmail: true,
+    showContact: true,
   },
   {
     id: "switch",
@@ -58,7 +58,7 @@ export const chapters: Chapter[] = [
     timeOfDay: "night",
     title: "Bring me your hardest front end",
     body: "I architect it, lead the team and ship it. After dark: gardening, cooking, biking and sci-fi strategy games.",
-    showEmail: true,
+    showContact: true,
   },
 ];
 
