@@ -1,0 +1,69 @@
+import { amexRole, gymnasticBodiesRole } from "./roles";
+import type { Chapter } from "./types";
+
+export const chapters: Chapter[] = [
+  {
+    id: "start",
+    timeOfDay: "dawn",
+    title: "Tamir Natanov",
+    body: "I lead the front end of American Express Membership Rewards, used by more than 2 million people every month.",
+    showEmail: true,
+  },
+  {
+    id: "switch",
+    timeOfDay: "morning",
+    title: "I traded marketing for code",
+    context: "2018",
+    body: "I left a marketing manager’s desk, trained full-stack at the University of Arizona, and became an engineer two months later.",
+  },
+  {
+    id: "gymnasticbodies",
+    timeOfDay: "noon",
+    title: "I rebuilt a platform for 50,000 people",
+    context: "GymnasticBodies, 2019 to 2022",
+    body: "I replaced its WordPress front end with React and Next.js, then created the iOS and Android app from scratch.",
+    role: gymnasticBodiesRole,
+  },
+  {
+    id: "amex",
+    timeOfDay: "sunset",
+    title: "I set the standard for Amex rewards",
+    context: "Frontend Technical Lead, 2022 to today",
+    stats: [
+      { value: "200,000+", label: "enrollments from my redesign" },
+      { value: "10s to 5s", label: "load time, halved across markets" },
+      { value: "4", label: "engineers I mentor" },
+    ],
+    role: amexRole,
+  },
+  {
+    id: "skills",
+    timeOfDay: "underground",
+    title: "My roots run deep",
+    body: "Every skill here has shipped to real people.",
+    skills: [
+      "HTML & CSS",
+      "JavaScript",
+      "React",
+      "Next.js",
+      "Redux",
+      "React Native",
+      "Micro-frontends",
+      "Accessibility",
+      "Testing",
+    ],
+  },
+  {
+    id: "contact",
+    timeOfDay: "night",
+    title: "Bring me your hardest front end",
+    body: "I architect it, lead the team and ship it. After dark: gardening, cooking, biking and sci-fi strategy games.",
+    showEmail: true,
+  },
+];
+
+export const navigation = [
+  { label: "Work", href: "#gymnasticbodies" },
+  { label: "Skills", href: "#skills" },
+  { label: "Contact", href: "#contact" },
+];
