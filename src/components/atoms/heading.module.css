@@ -1,0 +1,40 @@
+.poster,
+.chapter,
+.panel {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.poster {
+  margin-bottom: 0.22em;
+  font-size: clamp(56px, 15vw, 240px);
+  letter-spacing: -0.02em;
+  line-height: 0.7;
+}
+
+.chapter {
+  max-width: min(8.6em, 100%);
+  margin-bottom: 0.35em;
+  font-size: clamp(44px, 7.2vw, 112px);
+  line-height: 0.84;
+}
+
+.panel {
+  font-size: clamp(40px, 6vw, 60px);
+  line-height: 0.9;
+}
+
+@media (max-width: 699px) {
+  .poster {
+    font-size: 26vw;
+  }
+}
+
+@media (max-height: 560px) {
+  .poster,
+  .chapter {
+    font-size: 40px;
+  }
+}
