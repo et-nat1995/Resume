@@ -45,9 +45,11 @@ The page is prerendered as HTML at build time, so search engines and visitors ge
 
 1. `engine.ts` listens to scrolling and draws a frame only when something moves.
 2. `timeline.ts` turns the scroll position into walking, growth and time of day.
-3. `scene.ts` draws the sky, land, plants and Tamir, back to front.
+3. `scene.ts` draws the sky, city, land, plants and Tamir, back to front.
 4. `painter.ts` writes each pixel into a small image that the browser scales up without smoothing.
 
-`stops.ts` pairs each chapter with a plant. To add a chapter, add it to `chapters.ts`, `stops.ts` and the times of day in `palette.ts`, in the same place in each.
+`stops.ts` pairs each chapter with a plant. To add a chapter, add it to `chapters.ts`, `stops.ts` and the times of day in `palette.ts`, in the same place in each. `city/city.ts` also needs to know how many lights are on.
+
+`city/towers.ts` lists the downtown Phoenix towers. Change a height, a roof or a window pattern there.
 
 Visitors who ask for reduced motion get fully grown plants and no walking.
