@@ -27,7 +27,7 @@ src/
   app/          Next.js routes, metadata, sitemap and robots
   content/      every word on the site, with its types
   components/
-    atoms/      Heading, PixelButton, PixelDialog, Stat
+    atoms/      Heading, PixelButton, PixelDialog, PixelLogo, Stat
     molecules/  ContactLinks, StatList, SkillRoots, RolePanel
     organisms/  SiteHeader, ChapterSection, GardenStage, CrowdedGarden
     templates/  GardenStory, which puts the page together
