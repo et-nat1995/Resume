@@ -32,6 +32,12 @@ const HEX: Record<TimeOfDay, string> = {
 export const TIMES: TimeOfDay[] = ["dawn", "morning", "noon", "sunset", "underground", "night"];
 const COLORS = TIMES.map((time) => HEX[time].split(" ").map(parse));
 
+/** A packed color partway between two others. */
+export function blendColors(from: number, to: number, amount: number) {
+  const channel = (shift: number) => Math.round(mix((from >> shift) & 255, (to >> shift) & 255, amount));
+  return pack([channel(0), channel(8), channel(16)]);
+}
+
 /** The palette partway between one time of day and the next. */
 export function blendPalette(timeIndex: number, amount: number): Palette {
   const from = COLORS[timeIndex];
@@ -45,3 +51,5 @@ export function blendPalette(timeIndex: number, amount: number): Palette {
 
 export const POLLEN = color("#ffc23d");
 export const CRATER = color("#d3cdb8");
+export const CITY_LIGHT = color("#ffd98a");
+export const BEACON = color("#ff4a4a");
