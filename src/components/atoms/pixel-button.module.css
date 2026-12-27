@@ -1,0 +1,33 @@
+.button {
+  --face: #2b1030;
+  --text: #ffdccb;
+  --edge: rgb(255 255 255 / 0.35);
+
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 0;
+  background: var(--face);
+  color: var(--text);
+  font: 650 1rem var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: -4px 0 var(--face), 4px 0 var(--face), 0 6px var(--edge);
+}
+
+.button[data-tone="cream"] {
+  --face: #f8f0d8;
+  --text: #2b1030;
+  --edge: rgb(0 0 0 / 0.45);
+}
+
+.button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.button:active {
+  transform: translateY(4px);
+  box-shadow: -4px 0 var(--face), 4px 0 var(--face), 0 2px var(--edge);
+}

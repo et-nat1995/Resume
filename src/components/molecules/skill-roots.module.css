@@ -1,0 +1,54 @@
+.roots {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  position: absolute;
+  top: var(--root-y);
+  left: var(--root-x);
+  padding: 0.3em 0.55em;
+  background: #f8f0d8;
+  color: #2b1030;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -20%) scale(0.7);
+  box-shadow: 0 4px rgb(0 0 0 / 0.4);
+  transition: opacity 160ms, transform 220ms steps(4);
+}
+
+.tag[data-grown] {
+  opacity: 1;
+  transform: translate(-50%, -20%);
+}
+
+@media (min-width: 700px) {
+  .tag {
+    font-size: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag {
+    transition: none;
+  }
+}
+
+/* Without scripts there are no roots to hang from, so the skills read as a plain list. */
+@media (scripting: none) {
+  .roots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 clamp(20px, 6vw, 96px);
+  }
+
+  .tag {
+    position: static;
+    opacity: 1;
+    transform: none;
+  }
+}

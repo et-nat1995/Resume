@@ -1,0 +1,92 @@
+.chapter {
+  height: 190svh;
+  color: var(--ink);
+}
+
+.chapter:last-child {
+  height: 100svh;
+}
+
+/* Stays on screen while its chapter scrolls by. The engine sets the opacity. */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  opacity: var(--copy-opacity, 1);
+  pointer-events: none;
+}
+
+.chapter[data-hidden] .stage {
+  visibility: hidden;
+}
+
+.copy {
+  padding: clamp(84px, 15vh, 150px) clamp(20px, 6vw, 96px) 0;
+}
+
+.copy a,
+.copy button,
+.copy dialog {
+  pointer-events: auto;
+}
+
+.copy > p {
+  max-width: 25em;
+  margin: 0 0 0.8em;
+}
+
+.copy > .context {
+  font-weight: 650;
+}
+
+/* Leaves room for the surface, which stays in view above. */
+.chapter[data-time="underground"] .copy {
+  max-width: 34em;
+  padding-top: 27vh;
+}
+
+@media (max-width: 699px) {
+  .copy {
+    padding-top: 78px;
+  }
+
+  .copy > p {
+    margin-bottom: 0.6em;
+  }
+
+  /* Underground, the roots fill the top, so the words sit below them. */
+  .chapter[data-time="underground"] .copy {
+    position: absolute;
+    top: 71svh;
+    padding-top: 0;
+  }
+}
+
+@media (max-height: 560px) {
+  .copy {
+    padding-top: 60px;
+  }
+
+  .copy > * {
+    max-width: 46vw;
+  }
+}
+
+/* Without scripts there is no garden, so each chapter brings its own dark ground. */
+@media (scripting: none) {
+  .chapter {
+    height: auto;
+    padding-bottom: 64px;
+    background: #321a42;
+    color: #f8f0d8;
+  }
+
+  .stage {
+    position: relative;
+    height: auto;
+  }
+
+  .chapter[data-time="underground"] .copy {
+    position: static;
+  }
+}
