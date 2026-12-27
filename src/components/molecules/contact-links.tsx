@@ -1,10 +1,11 @@
 import { PixelButton, type Tone } from "@/components/atoms/pixel-button";
+import { PixelLogo, type LogoName } from "@/components/atoms/pixel-logo";
 import { profile } from "@/content/profile";
 import styles from "./contact-links.module.css";
 
-const profiles = [
-  { label: "LinkedIn", href: profile.linkedin },
-  { label: "GitHub", href: profile.github },
+const profiles: { label: string; href: string; logo: LogoName }[] = [
+  { label: "LinkedIn", href: profile.linkedin, logo: "linkedin" },
+  { label: "GitHub", href: profile.github, logo: "github" },
 ];
 
 /** Every way to reach Tamir: the email button, then the profiles. */
@@ -15,10 +16,19 @@ export function ContactLinks({ tone }: { tone?: Tone }) {
         {profile.email}
       </PixelButton>
       <div className={styles.profiles}>
-        {profiles.map(({ label, href }) => (
-          <a key={label} href={href} target="_blank" rel="me noopener">
-            {label}
-          </a>
+        {profiles.map(({ label, href, logo }) => (
+          <PixelButton
+            key={label}
+            href={href}
+            tone={tone}
+            className={styles.profile}
+            target="_blank"
+            rel="me noopener"
+            aria-label={label}
+            title={label}
+          >
+            <PixelLogo name={logo} />
+          </PixelButton>
         ))}
       </div>
     </div>
