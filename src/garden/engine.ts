@@ -1,3 +1,4 @@
+import { PLANT_LIMIT } from "@/content/crowded-garden";
 import { measureLayout, type Layout } from "./layout";
 import { clamp, mix } from "./math";
 import { TIMES } from "./palette";
@@ -8,7 +9,6 @@ import { LAST_STOP, ROOTS_STOP, VISITOR_PLANTS } from "./stops";
 import { copyOpacity, daylight, growthAt, isWalking, positionFromScroll } from "./timeline";
 
 const SPROUT_MS = 900;
-const MAX_VISITOR_PLANTS = 60;
 
 type Sprout = Omit<VisitorPlant, "growth"> & { plantedAt: number };
 
@@ -35,6 +35,8 @@ export class GardenEngine {
     private readonly canvas: HTMLCanvasElement,
     private readonly chapters: HTMLElement[],
     private readonly skillTags: HTMLElement[],
+    /** Called when a visitor tries to plant in a full garden. */
+    private readonly onCrowded: () => void,
   ) {
     this.context = canvas.getContext("2d")!;
     const { signal } = this.listeners;
@@ -55,7 +57,13 @@ export class GardenEngine {
     this.plant(width * (0.08 + Math.random() * 0.84), groundY + (visibleHeight - groundY) * Math.random() * 0.6);
   }
 
+  clearPlants() {
+    this.sprouts = [];
+    this.requestFrame();
+  }
+
   private plant(x: number, y: number) {
+    if (this.sprouts.length >= PLANT_LIMIT) return this.onCrowded();
     const { groundY, visibleHeight, spacing } = this.layout;
     this.sprouts.push({
       place: (x + viewAt(this.position, this.layout).left) / spacing,
@@ -63,7 +71,6 @@ export class GardenEngine {
       plant: VISITOR_PLANTS[Math.floor(Math.random() * VISITOR_PLANTS.length)],
       plantedAt: performance.now(),
     });
-    this.sprouts = this.sprouts.slice(-MAX_VISITOR_PLANTS);
     this.requestFrame();
   }
 

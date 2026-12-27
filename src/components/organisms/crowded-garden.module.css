@@ -1,0 +1,15 @@
+.body {
+  margin: 0.6em 0 1.2em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 20px;
+  margin-top: 1.6em;
+}
+
+/* Cream buttons would vanish on the cream window. */
+.actions button[data-tone] {
+  --face: #e6d5a8;
+}

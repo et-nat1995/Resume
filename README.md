@@ -18,6 +18,7 @@ All copy lives in `src/content`:
 - `profile.ts`: name, job title, email, profile links and site address
 - `chapters.ts`: the chapters, in the order visitors meet them, and the skills
 - `roles.ts`: the details behind each "See what I delivered" button
+- `crowded-garden.ts`: how many cacti a visitor can plant, and the message that follows
 
 ## How it is organized
 
@@ -28,7 +29,7 @@ src/
   components/
     atoms/      Heading, PixelButton, PixelDialog, Stat
     molecules/  ContactLinks, StatList, SkillRoots, RolePanel
-    organisms/  SiteHeader, ChapterSection, GardenStage
+    organisms/  SiteHeader, ChapterSection, GardenStage, CrowdedGarden
     templates/  GardenStory, which puts the page together
   garden/       the pixel art engine, with no React in it
   lib/          structured data for search engines
