@@ -57,7 +57,7 @@ export const chapters: Chapter[] = [
     id: "contact",
     timeOfDay: "night",
     title: "Bring me your hardest front end",
-    body: "I architect it, lead the team and ship it. After dark: gardening, cooking, biking and sci-fi strategy games.",
+    body: "I architect it, lead the team and ship it. After hours: raising a family, adventures with my kids, gardening, cooking and video games.",
     showContact: true,
   },
 ];
