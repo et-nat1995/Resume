@@ -1,0 +1,57 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Text color for each time of day. The engine sets data-time on the root as the sky changes. */
+:root,
+[data-time="dawn"] {
+  --ink: #2b1030;
+}
+
+[data-time="morning"] {
+  --ink: #0d2d36;
+}
+
+[data-time="noon"] {
+  --ink: #3a1420;
+}
+
+[data-time="sunset"] {
+  --ink: #2a0a1c;
+}
+
+[data-time="underground"],
+[data-time="night"] {
+  --ink: #f8f0d8;
+}
+
+html {
+  background: #f6a9b8;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  color: var(--ink);
+  font: 500 1.125rem/1.5 var(--font-body);
+}
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #2b1030;
+}
+
+@media (max-width: 699px) {
+  body {
+    font-size: 1.0625rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
