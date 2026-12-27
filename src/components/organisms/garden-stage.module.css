@@ -1,0 +1,30 @@
+.backdrop {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 100lvh;
+  overflow: hidden;
+}
+
+.backdrop canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.plant {
+  position: fixed;
+  right: clamp(16px, 5vw, 84px);
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 3;
+}
+
+/* There is no topsoil to plant in while the camera is below ground. */
+:global([data-time="underground"]) .plant {
+  visibility: hidden;
+}
+
+@media (scripting: none) {
+  .plant {
+    display: none;
+  }
+}

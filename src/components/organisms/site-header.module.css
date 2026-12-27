@@ -1,0 +1,38 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px clamp(8px, 5vw, 84px);
+  color: var(--ink);
+}
+
+/* Light text passes over plants and flowers, so it carries its own dark edge. */
+:global(:is([data-time="underground"], [data-time="night"])) .header {
+  text-shadow: 2px 2px #2b1030;
+}
+
+.header nav {
+  display: flex;
+}
+
+.header a {
+  min-height: 44px;
+  padding: 10px 12px;
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.header a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (scripting: none) {
+  .header {
+    position: absolute;
+    color: #f8f0d8;
+  }
+}
