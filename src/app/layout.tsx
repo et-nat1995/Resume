@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Jersey_10 } from "next/font/google";
 import type { ReactNode } from "react";
@@ -23,7 +24,10 @@ export const viewport: Viewport = { themeColor: "#f6a9b8" };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${pixelFont.variable} ${bodyFont.variable}`} data-scroll-behavior="smooth">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

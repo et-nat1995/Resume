@@ -34,7 +34,11 @@ src/
   lib/          structured data for search engines
 ```
 
-The page is prerendered as HTML at build time, so search engines and visitors get every word before any script runs. Only `GardenStage` and `RolePanel` run in the browser.
+The page is prerendered as HTML at build time, so search engines and visitors get every word before any script runs. Only `GardenStage`, `RolePanel` and the visitor counter run in the browser.
+
+## Visitor numbers
+
+`<Analytics />` in `src/app/layout.tsx` sends page views to Vercel Web Analytics. It counts visits only on the deployed site, and only once Web Analytics is turned on for the project in Vercel.
 
 ## How the garden works
 
