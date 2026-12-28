@@ -7,6 +7,11 @@
   height: 100svh;
 }
 
+/* The menu link lands further in, where every root has grown and every skill shows. */
+.chapter[data-time="underground"] {
+  scroll-margin-top: -60svh;
+}
+
 /* Stays on screen while its chapter scrolls by. The engine sets the opacity. */
 .stage {
   position: sticky;
