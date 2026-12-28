@@ -7,7 +7,9 @@
   text-wrap: balance;
 }
 
+/* As narrow as its longest word, so each name gets its own line. */
 .poster {
+  width: min-content;
   margin-bottom: 0.22em;
   font-size: clamp(56px, 15vw, 240px);
   letter-spacing: -0.02em;

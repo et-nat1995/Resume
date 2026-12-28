@@ -3,7 +3,6 @@ import { ContactLinks } from "@/components/molecules/contact-links";
 import { RolePanel } from "@/components/molecules/role-panel";
 import { SkillRoots } from "@/components/molecules/skill-roots";
 import { StatList } from "@/components/molecules/stat-list";
-import { profile } from "@/content/profile";
 import type { Chapter } from "@/content/types";
 import styles from "./chapter-section.module.css";
 
@@ -16,7 +15,7 @@ export function ChapterSection({ chapter, isOpening }: ChapterSectionProps) {
       <div className={styles.stage}>
         <div className={styles.copy}>
           <Heading level={isOpening ? 1 : 2} size={isOpening ? "poster" : "chapter"}>
-            {isOpening ? <PosterName /> : title}
+            {title}
           </Heading>
           {context && <p className={styles.context}>{context}</p>}
           {body && <p>{body}</p>}
@@ -27,14 +26,5 @@ export function ChapterSection({ chapter, isOpening }: ChapterSectionProps) {
         {skills && <SkillRoots skills={skills} />}
       </div>
     </section>
-  );
-}
-
-function PosterName() {
-  return (
-    <>
-      {profile.firstName} <br />
-      {profile.lastName}
-    </>
   );
 }
