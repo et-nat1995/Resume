@@ -48,7 +48,7 @@ The page is prerendered as HTML at build time, so search engines and visitors ge
 3. `scene.ts` draws the sky, city, land, plants and Tamir, back to front.
 4. `painter.ts` writes each pixel into a small image that the browser scales up without smoothing.
 
-`stops.ts` pairs each chapter with a plant. To add a chapter, add it to `chapters.ts`, `stops.ts` and the times of day in `palette.ts`, in the same place in each. `city/city.ts` also needs to know how many lights are on.
+`stops.ts` pairs each chapter with a plant. To add a chapter, add it to `chapters.ts`, `stops.ts` and the times of day in `palette.ts`, in the same place in each. `city/city.ts` also needs to know how many lights are on, and both sun paths in `sky.ts` need to know where the sun is.
 
 `city/towers.ts` lists the downtown Phoenix towers. Change a height, a roof or a window pattern there.
 
