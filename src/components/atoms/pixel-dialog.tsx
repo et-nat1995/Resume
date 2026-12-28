@@ -38,6 +38,9 @@ export function openDialog(dialog: HTMLDialogElement | null) {
 function holdPage(event: TouchEvent) {
   const dialog = event.currentTarget as HTMLDialogElement;
   const isZooming = event.touches.length > 1 || (visualViewport?.scale ?? 1) > 1;
-  const scrollsInside = event.target !== dialog && dialog.scrollHeight > dialog.clientHeight;
-  if (!isZooming && !scrollsInside && event.cancelable) event.preventDefault();
+  const isInside = event.target !== dialog;
+  const scrollsInside = isInside && dialog.scrollHeight > dialog.clientHeight;
+  const selection = getSelection();
+  const isSelecting = isInside && !selection?.isCollapsed && selection?.containsNode(event.target as Node, true);
+  if (!isZooming && !scrollsInside && !isSelecting && event.cancelable) event.preventDefault();
 }
