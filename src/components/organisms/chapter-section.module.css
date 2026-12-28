@@ -21,8 +21,9 @@
   pointer-events: none;
 }
 
-.chapter[data-hidden] .stage {
-  visibility: hidden;
+/* A faded chapter stays readable for screen readers, and shows again when keyboard focus lands in it. */
+.chapter[data-hidden] .stage:has(:focus-visible) {
+  opacity: 1;
 }
 
 .copy {
@@ -33,6 +34,10 @@
 .copy button,
 .copy dialog {
   pointer-events: auto;
+}
+
+.chapter[data-hidden] :is(a, button):not(dialog *) {
+  pointer-events: none;
 }
 
 .copy > p {
