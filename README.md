@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-`npm test`, `npm run lint`, `npm run typecheck` and `npm run build` check the project.
+`npm test`, `npm run lint`, `npm run typecheck` and `npm run build` check the project. Vercel runs the tests before each build, so a failing test stops the deploy.
 
 ## Change the words
 
