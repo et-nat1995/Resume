@@ -55,3 +55,9 @@ body {
     scroll-behavior: smooth;
   }
 }
+
+/* Keeps the page still behind an open window, and keeps the space of its scrollbar. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}

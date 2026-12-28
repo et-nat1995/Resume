@@ -7,7 +7,7 @@ type Point = { x: number; y: number };
 export type Sun = Point & { radius: number };
 
 /** Sun position at each chapter, as a share of the visible screen. The last is the moon. */
-const SUN_PATH: Point[] = [
+export const SUN_PATH: Point[] = [
   { x: 0.74, y: 0.5 },
   { x: 0.84, y: 0.27 },
   { x: 0.68, y: 0.2 },
@@ -16,7 +16,7 @@ const SUN_PATH: Point[] = [
   { x: 0.86, y: 0.22 },
 ];
 /** On phones the sun stays below the words. */
-const COMPACT_SUN_PATH: Point[] = [
+export const COMPACT_SUN_PATH: Point[] = [
   { x: 0.74, y: 0.5 },
   { x: 0.8, y: 0.46 },
   { x: 0.72, y: 0.46 },
