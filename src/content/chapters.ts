@@ -1,3 +1,4 @@
+import { fullName } from "./profile";
 import { amexRole, gymnasticBodiesRole } from "./roles";
 import type { Chapter } from "./types";
 
@@ -5,7 +6,7 @@ export const chapters: Chapter[] = [
   {
     id: "start",
     timeOfDay: "dawn",
-    title: "Tamir Natanov",
+    title: fullName,
     body: "I lead the front end of American Express Membership Rewards, used by more than 2 million people every month.",
     showContact: true,
   },

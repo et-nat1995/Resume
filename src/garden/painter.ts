@@ -69,7 +69,8 @@ export class Painter {
       const dx = x - x0 - vx * along;
       const dy = y - y0 - vy * along;
       const radius = mix(from, to, along);
-      if (Math.hypot(dx, dy) > radius + grow) return;
+      // This runs for every pixel, and Math.hypot is much slower.
+      if (Math.sqrt(dx * dx + dy * dy) > radius + grow) return;
       const side = ((x - x0) * vy - (y - y0) * vx) / length;
       const light = (-dx * 0.85 - dy * 0.4) / Math.max(radius, 1);
       this.pixels[y * this.width + x] = colorAt(x, y, light, side, radius);
