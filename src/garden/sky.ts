@@ -59,7 +59,8 @@ export function sunAt(step: number, progress: number, sunrise: number, view: Vie
 export function drawSky({ pixels, width, height, palette }: Painter, sun: Sun) {
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
-      const distance = Math.hypot(x - sun.x, y - sun.y) / sun.radius;
+      // This runs for every pixel, and Math.hypot is much slower.
+      const distance = Math.sqrt((x - sun.x) ** 2 + (y - sun.y) ** 2) / sun.radius;
       const ring = distance + dither(x, y) * 0.9;
       let color = palette.sky;
       if (distance <= 1) color = palette.sun;
