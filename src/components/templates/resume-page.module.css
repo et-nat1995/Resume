@@ -1,0 +1,50 @@
+.paper {
+  max-width: 46rem;
+  margin: clamp(0px, 5vw, 56px) auto;
+  padding: clamp(24px, 6vw, 56px);
+  background: #f8f0d8;
+  color: #2b1030;
+  box-shadow: 0 8px rgb(43 16 48 / 0.35);
+}
+
+.paper h2 {
+  margin: 0.8em 0 0.2em;
+}
+
+.paper a:not(.back) {
+  color: inherit;
+}
+
+.headline {
+  margin: 0;
+  font-weight: 650;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.back {
+  margin-top: 24px;
+}
+
+@media print {
+  .paper {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    font-size: 0.8rem;
+    box-shadow: none;
+  }
+
+  .paper li {
+    break-inside: avoid;
+  }
+
+  .back {
+    display: none;
+  }
+}

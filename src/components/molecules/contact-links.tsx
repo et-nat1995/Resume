@@ -8,7 +8,7 @@ const profiles: { label: string; href: string; logo: LogoName }[] = [
   { label: "GitHub", href: profile.github, logo: "github" },
 ];
 
-/** Every way to reach Tamir: the email button, then the profiles. */
+/** Every way to reach Tamir: the email button, the resume, then the profiles. */
 export function ContactLinks({ tone }: { tone?: Tone }) {
   return (
     <div className={styles.links}>
@@ -16,6 +16,9 @@ export function ContactLinks({ tone }: { tone?: Tone }) {
         {profile.email}
       </PixelButton>
       <div className={styles.profiles}>
+        <PixelButton href="/resume" tone={tone}>
+          Resume
+        </PixelButton>
         {profiles.map(({ label, href, logo }) => (
           <PixelButton
             key={label}
