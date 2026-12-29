@@ -15,9 +15,9 @@ npm run dev
 
 All copy lives in `src/content`:
 
-- `profile.ts`: name, job title, email, profile links and site address
+- `profile.ts`: name, job title, headline, email, profile links, site address and the date the words last changed
 - `chapters.ts`: the chapters, in the order visitors meet them, and the skills
-- `roles.ts`: the details behind each "See what I delivered" button
+- `roles.ts`: the details behind each "See what I delivered" button, also shown on `/resume`
 - `crowded-garden.ts`: how many cacti a visitor can plant, and the message that follows
 
 ## How it is organized
@@ -28,9 +28,9 @@ src/
   content/      every word on the site, with its types
   components/
     atoms/      Heading, PixelButton, PixelDialog, PixelLogo, Stat
-    molecules/  ContactLinks, StatList, SkillRoots, RolePanel
+    molecules/  ContactLinks, StatList, SkillRoots, RolePanel, RoleStory
     organisms/  SiteHeader, ChapterSection, GardenStage, CrowdedGarden
-    templates/  GardenStory, which puts the page together
+    templates/  GardenStory and ResumePage, one for each page
   garden/       the pixel art engine, with no React in it
   lib/          structured data for search engines
 ```

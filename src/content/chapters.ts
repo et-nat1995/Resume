@@ -1,4 +1,4 @@
-import { fullName } from "./profile";
+import { fullName, profile } from "./profile";
 import { amexRole, gymnasticBodiesRole } from "./roles";
 import type { Chapter } from "./types";
 
@@ -7,7 +7,8 @@ export const chapters: Chapter[] = [
     id: "start",
     timeOfDay: "dawn",
     title: fullName,
-    body: "I lead the front end of American Express Membership Rewards, used by more than 2 million people every month.",
+    context: `${profile.headline}, ${profile.city}, ${profile.region}`,
+    body: "I lead the React front end of American Express Membership Rewards, used by more than 2 million people every month.",
     showContact: true,
   },
   {
@@ -29,7 +30,7 @@ export const chapters: Chapter[] = [
     id: "amex",
     timeOfDay: "sunset",
     title: "I set the standard for Amex rewards",
-    context: "Frontend Technical Lead, 2022 to today",
+    context: "React Tech Lead at American Express, 2022 to today",
     stats: [
       { value: "200,000+", label: "enrollments from my redesign" },
       { value: "10s to 5s", label: "load time, halved across markets" },
@@ -41,7 +42,7 @@ export const chapters: Chapter[] = [
     id: "skills",
     timeOfDay: "underground",
     title: "My roots run deep",
-    body: "Every skill here has shipped to real people.",
+    body: "7+ years shipping React and React Native. TypeScript on my own time.",
     skills: [
       "HTML & CSS",
       "JavaScript",
@@ -52,6 +53,7 @@ export const chapters: Chapter[] = [
       "Micro-frontends",
       "Accessibility",
       "Testing",
+      "TypeScript",
     ],
   },
   {
