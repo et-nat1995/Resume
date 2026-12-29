@@ -53,6 +53,7 @@ export const chapters: Chapter[] = [
       "Micro-frontends",
       "Accessibility",
       "Testing",
+      "TypeScript",
     ],
   },
   {

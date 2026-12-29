@@ -42,7 +42,7 @@ export function ResumePage() {
       <Heading level={2} size="panel">
         Skills
       </Heading>
-      <p>{chapters.flatMap(({ skills = [] }) => skills).join(", ")}. TypeScript in personal projects.</p>
+      <p>{chapters.flatMap(({ skills = [] }) => skills).join(", ")}.</p>
 
       <Heading level={2} size="panel">
         Education

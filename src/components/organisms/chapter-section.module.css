@@ -80,6 +80,11 @@
   .copy > * {
     max-width: 46vw;
   }
+
+  /* Stops short of the skill names. */
+  .chapter[data-time="underground"] .copy > * {
+    max-width: 38vw;
+  }
 }
 
 /* Without scripts there is no garden, so each chapter brings its own dark ground. */
