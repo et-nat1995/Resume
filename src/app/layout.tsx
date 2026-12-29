@@ -8,7 +8,7 @@ import "./globals.css";
 const pixelFont = Jersey_10({ weight: "400", subsets: ["latin"], variable: "--font-pixel" });
 const bodyFont = Instrument_Sans({ subsets: ["latin"], variable: "--font-body" });
 
-const title = `${fullName} | ${profile.jobTitle}`;
+const title = `${fullName} | ${profile.headline}, ${profile.city}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),

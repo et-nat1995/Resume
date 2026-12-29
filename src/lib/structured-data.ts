@@ -5,6 +5,7 @@ import { fullName, profile } from "@/content/profile";
 export const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
+  dateModified: profile.updated,
   mainEntity: {
     "@type": "Person",
     name: fullName,
@@ -14,6 +15,11 @@ export const personJsonLd = {
     email: `mailto:${profile.email}`,
     sameAs: [profile.github, profile.linkedin],
     worksFor: { "@type": "Organization", name: profile.employer },
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      name: profile.certificate,
+      recognizedBy: { "@type": "CollegeOrUniversity", name: profile.school },
+    },
     address: {
       "@type": "PostalAddress",
       addressLocality: profile.city,

@@ -15,7 +15,7 @@ npm run dev
 
 All copy lives in `src/content`:
 
-- `profile.ts`: name, job title, email, profile links and site address
+- `profile.ts`: name, job title, headline, email, profile links, site address and the date the words last changed
 - `chapters.ts`: the chapters, in the order visitors meet them, and the skills
 - `roles.ts`: the details behind each "See what I delivered" button
 - `crowded-garden.ts`: how many cacti a visitor can plant, and the message that follows

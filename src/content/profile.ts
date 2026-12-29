@@ -2,7 +2,10 @@ export const profile = {
   firstName: "Tamir",
   lastName: "Natanov",
   jobTitle: "Frontend Technical Lead",
+  headline: "Frontend Engineer & React Tech Lead",
   employer: "American Express",
+  certificate: "Web Development Certificate",
+  school: "University of Arizona",
   city: "Phoenix",
   region: "AZ",
   country: "US",
@@ -11,7 +14,9 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/tamir-natanov-97661552/",
   siteUrl: "https://www.et-nat.com",
   description:
-    "Tamir Natanov leads the front end of American Express Membership Rewards, used by more than 2 million people every month.",
+    "Frontend engineer in Phoenix, AZ. Tamir Natanov leads React development for American Express Membership Rewards, used by more than 2 million people a month.",
+  /** When the words on the site last changed. Search engines read it. */
+  updated: "2026-12-29",
 } as const;
 
 export const fullName = `${profile.firstName} ${profile.lastName}`;
